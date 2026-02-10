@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Dispensasi | SMAN 1 Magetan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f7;
+        }
+        .pink-soft { background-color: #fce4ec; }
+        .pink-medium { background-color: #f8bbd0; }
+        .pink-bold { background-color: #f06292; }
+        .pink-dark { background-color: #d81b60; }
+        .pink-nav-active { background-color: #ad1457; } /* Warna navigasi aktif baru */
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 192, 203, 0.3);
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #f06292;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800">
+
+    <!-- Header / Logo -->
+    <header class="w-full py-6 flex flex-col items-center justify-center space-y-4">
+        <img src="https://smasa-magetan.sch.id/wp-content/uploads/2023/06/LOGO-SMA-NEGERI-1-MAGETAN-258x300.png" 
+             alt="Logo SMASA" 
+             class="h-24 object-contain"
+             onerror="this.src='https://via.placeholder.com/100?text=SMASA'">
+        <h1 class="text-2xl md:text-3xl font-bold text-pink-bold text-center px-4">E-Dispensasi SMAN 1 Magetan</h1>
+    </header>
+
+    <main class="container mx-auto px-4 pb-12 max-w-4xl">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex justify-center mb-8">
+            <div class="inline-flex glass p-1.5 rounded-full shadow-lg border-2 border-pink-100">
+                <button id="tab-student" onclick="showSection('student')" class="px-8 py-2.5 rounded-full transition-all duration-300 font-bold bg-pink-nav-active text-white shadow-md">Siswa</button>
+                <button id="tab-admin" onclick="showSection('admin')" class="px-8 py-2.5 rounded-full transition-all duration-300 font-bold text-pink-800 hover:bg-pink-soft">Guru / Admin</button>
+            </div>
+        </div>
+
+        <!-- Section: Student Form -->
+        <section id="section-student" class="space-y-6">
+            <!-- Tampilan Formulir -->
+            <div id="form-container" class="glass p-6 md:p-8 rounded-3xl shadow-xl border border-pink-200">
+                <div class="flex justify-between items-center border-b pb-2 mb-6">
+                    <h2 class="text-xl font-semibold text-pink-700">Formulir Pengajuan Dispensasi</h2>
+                    <span class="text-xs text-pink-400 font-medium uppercase tracking-wider italic">Online System</span>
+                </div>
+                <form id="dispensation-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="col-span-1">
+                        <label class="block text-sm font-medium text-pink-600 mb-1">Nama Lengkap</label>
+                        <input type="text" id="studentName" required class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all bg-white/50">
+                    </div>
+                    
+                    <div class="col-span-1">
+                        <label class="block text-sm font-medium text-pink-600 mb-1">NIS / NISN</label>
+                        <input type="number" id="studentID" required class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all bg-white/50">
+                    </div>
+
+                    <div class="col-span-1">
+                        <label class="block text-sm font-medium text-pink-600 mb-1">Kelas</label>
+                        <select id="studentClass" required class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all bg-white/50">
+                            <option value="">Pilih Kelas</option>
+                        </select>
+                    </div>
+
+                    <div class="col-span-1">
+                        <label class="block text-sm font-medium text-pink-600 mb-1">Guru Penanggung Jawab</label>
+                        <input type="text" id="supervisor" placeholder="Nama Guru Bidang/Ekskul" required class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all bg-white/50">
+                    </div>
+
+                    <div class="col-span-1">
+                        <label class="block text-sm font-medium text-pink-600 mb-1">Tanggal Dispensasi</label>
+                        <input type="date" id="dispenseDate" required class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all bg-white/50">
+                    </div>
+
+                    <div class="col-span-1">
+                        <label class="block text-sm font-medium text-pink-600 mb-1">Keterangan Waktu</label>
+                        <input type="text" id="timeInfo" placeholder="Contoh: Jam 1-4 atau Seharian" required class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all bg-white/50">
+                    </div>
+
+                    <div class="col-span-2">
+                        <label class="block text-sm font-medium text-pink-600 mb-1">Alasan Dispensasi</label>
+                        <textarea id="reason" rows="3" required class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none transition-all bg-white/50" placeholder="Tuliskan alasan lengkap..."></textarea>
+                    </div>
+
+                    <div class="col-span-2 mt-4">
+                        <button type="submit" id="submitBtn" class="w-full pink-dark text-white py-4 rounded-xl font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all flex justify-center items-center text-lg">
+                            <span>Kirim Pengajuan</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tampilan Keterangan Sukses -->
+            <div id="success-container" class="hidden glass p-10 rounded-3xl shadow-xl border border-green-200 text-center space-y-6">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Pengajuan Terkirim!</h2>
+                    <p class="text-gray-600 mt-2">Siswa telah mendapatkan keterangan telah mengirim pengajuan surat dispensasi ke sistem sekolah.</p>
+                </div>
+                <div class="bg-pink-50 p-4 rounded-2xl border border-pink-100 text-left">
+                    <p class="text-xs text-pink-400 font-bold uppercase mb-2">Ringkasan Pengajuan:</p>
+                    <div id="summary-text" class="text-sm text-gray-700 leading-relaxed"></div>
+                </div>
+                <button onclick="resetStudentView()" class="inline-block text-pink-600 font-semibold border-b-2 border-pink-600 hover:text-pink-800 transition-all">Buat Pengajuan Baru</button>
+            </div>
+        </section>
+
+        <!-- Section: Admin Login -->
+        <section id="section-admin" class="hidden">
+            <div id="admin-login" class="max-w-md mx-auto glass p-8 rounded-3xl shadow-xl border border-pink-200 text-center">
+                <h2 class="text-xl font-semibold mb-6 text-pink-700">Login Guru / Admin</h2>
+                <div class="space-y-4">
+                    <input type="text" id="adminName" placeholder="Nama Guru" class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none">
+                    <input type="password" id="adminPass" placeholder="Password (12345)" class="w-full p-3 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-300 outline-none">
+                    <button onclick="handleLogin()" class="w-full pink-dark text-white py-4 rounded-xl font-bold shadow-lg hover:brightness-110 transition-all text-lg">Masuk</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Admin (Hidden until login) -->
+            <div id="admin-dashboard" class="hidden space-y-6">
+                <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-pink-100">
+                    <div>
+                        <p class="text-sm text-gray-500">Login sebagai:</p>
+                        <p id="display-admin-name" class="font-bold text-pink-700">-</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="exportToCSV()" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-all">Unduh Riwayat</button>
+                        <button onclick="handleLogout()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-all">Keluar</button>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl overflow-hidden border border-pink-200 shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-pink-soft text-pink-700">
+                                <tr>
+                                    <th class="p-4 font-semibold text-sm">Siswa</th>
+                                    <th class="p-4 font-semibold text-sm">Kelas</th>
+                                    <th class="p-4 font-semibold text-sm">P. Jawab</th>
+                                    <th class="p-4 font-semibold text-sm">Tanggal/Waktu</th>
+                                    <th class="p-4 font-semibold text-sm">Status</th>
+                                    <th class="p-4 font-semibold text-sm text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dispensation-list" class="divide-y divide-pink-50">
+                                <tr>
+                                    <td colspan="6" class="p-8 text-center text-gray-400 italic">Belum ada data pengajuan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 glass px-6 py-3 rounded-full shadow-2xl border-pink-400 border text-pink-700 font-medium opacity-0 pointer-events-none transition-all duration-500 z-50">
+        Pesan Berhasil
+    </div>
+
+    <script>
+        /**
+         * PENGATURAN GOOGLE APPS SCRIPT
+         * Ganti URL di bawah ini dengan URL Web App dari Google Apps Script Anda
+         */
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywGRG68Io5SjZqgiee23RypSiukXXEYf9T-r2048zjRdahKoOWiG203zMWekc9Fvkr/exec";
+
+        // State management
+        let submissions = [];
+        let currentAdmin = null;
+
+        // Generate Class Options
+        function generateClassOptions() {
+            const select = document.getElementById('studentClass');
+            const levels = ['X', 'XI', 'XII'];
+            levels.forEach(lvl => {
+                for(let i = 1; i <= 10; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = `${lvl}-${i}`;
+                    opt.textContent = `${lvl}-${i}`;
+                    select.appendChild(opt);
+                }
+            });
+        }
+
+        // Section Toggler
+        function showSection(type) {
+            const sStudent = document.getElementById('section-student');
+            const sAdmin = document.getElementById('section-admin');
+            const tStudent = document.getElementById('tab-student');
+            const tAdmin = document.getElementById('tab-admin');
+
+            if (type === 'student') {
+                sStudent.classList.remove('hidden');
+                sAdmin.classList.add('hidden');
+                tStudent.className = "px-8 py-2.5 rounded-full transition-all duration-300 font-bold bg-pink-nav-active text-white shadow-md";
+                tAdmin.className = "px-8 py-2.5 rounded-full transition-all duration-300 font-bold text-pink-800 hover:bg-pink-soft";
+            } else {
+                sStudent.classList.add('hidden');
+                sAdmin.classList.remove('hidden');
+                tAdmin.className = "px-8 py-2.5 rounded-full transition-all duration-300 font-bold bg-pink-nav-active text-white shadow-md";
+                tStudent.className = "px-8 py-2.5 rounded-full transition-all duration-300 font-bold text-pink-800 hover:bg-pink-soft";
+            }
+        }
+
+        function resetStudentView() {
+            document.getElementById('form-container').classList.remove('hidden');
+            document.getElementById('success-container').classList.add('hidden');
+        }
+
+        // Handle Login
+        function handleLogin() {
+            const name = document.getElementById('adminName').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if (name.trim() !== "" && pass === "12345") {
+                currentAdmin = name;
+                document.getElementById('display-admin-name').textContent = name;
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderAdminTable();
+                showToast("Selamat datang, " + name);
+            } else {
+                showToast("Nama atau Password salah!");
+            }
+        }
+
+        function handleLogout() {
+            currentAdmin = null;
+            document.getElementById('admin-login').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('adminName').value = "";
+            document.getElementById('adminPass').value = "";
+        }
+
+        // Form Submission to Google Sheets
+        document.getElementById('dispensation-form').onsubmit = async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<div class="loader"></div> Mengirim...`;
+
+            const data = {
+                timestamp: new Date().toLocaleString('id-ID'),
+                date: document.getElementById('dispenseDate').value,
+                name: document.getElementById('studentName').value,
+                nisn: document.getElementById('studentID').value,
+                class: document.getElementById('studentClass').value,
+                supervisor: document.getElementById('supervisor').value,
+                time: document.getElementById('timeInfo').value,
+                reason: document.getElementById('reason').value,
+                status: 'Menunggu'
+            };
+
+            const newSubmission = { ...data, id: Date.now(), approvedBy: null };
+            submissions.unshift(newSubmission);
+
+            try {
+                if (SCRIPT_URL !== "ISI_URL_WEB_APP_ANDA_DISINI") {
+                    await fetch(SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data)
+                    });
+                }
+                
+                // Tampilkan ringkasan dan keterangan sukses
+                document.getElementById('form-container').classList.add('hidden');
+                document.getElementById('success-container').classList.remove('hidden');
+                document.getElementById('summary-text').innerHTML = `
+                    <strong>Nama:</strong> ${data.name} <br>
+                    <strong>Kelas:</strong> ${data.class} <br>
+                    <strong>Tanggal:</strong> ${data.date} <br>
+                    <strong>Keperluan:</strong> ${data.reason}
+                `;
+
+                this.reset();
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('dispenseDate').value = today;
+            } catch (error) {
+                console.error("Error:", error);
+                showToast("Terkirim ke lokal, sinkronisasi gagal.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                renderAdminTable();
+            }
+        };
+
+        // Actions: Approve/Reject
+        async function updateStatus(id, newStatus) {
+            const index = submissions.findIndex(s => s.id === id);
+            if (index !== -1) {
+                submissions[index].status = newStatus;
+                submissions[index].approvedBy = currentAdmin;
+                
+                renderAdminTable();
+                showToast(`Pengajuan ${newStatus}`);
+
+                if (SCRIPT_URL !== "https://script.google.com/macros/s/AKfycbywGRG68Io5SjZqgiee23RypSiukXXEYf9T-r2048zjRdahKoOWiG203zMWekc9Fvkr/exec") {
+                    const updateData = {
+                        action: "UPDATE_STATUS",
+                        name: submissions[index].name,
+                        nisn: submissions[index].nisn,
+                        status: newStatus,
+                        admin: currentAdmin
+                    };
+                    
+                    fetch(SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        body: JSON.stringify(updateData)
+                    });
+                }
+            }
+        }
+
+        // Render Table
+        function renderAdminTable() {
+            const list = document.getElementById('dispensation-list');
+            if (submissions.length === 0) {
+                list.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-400 italic">Belum ada data pengajuan.</td></tr>`;
+                return;
+            }
+
+            list.innerHTML = submissions.map(s => `
+                <tr class="hover:bg-white transition-colors">
+                    <td class="p-4">
+                        <div class="font-bold text-gray-700">${s.name}</div>
+                        <div class="text-[10px] text-gray-400">NIS: ${s.nisn}</div>
+                    </td>
+                    <td class="p-4 text-sm font-medium">${s.class}</td>
+                    <td class="p-4 text-xs italic text-gray-600">${s.supervisor}</td>
+                    <td class="p-4 text-sm">
+                        <div class="text-pink-600 font-semibold text-xs">${s.date}</div>
+                        <div class="text-[10px] text-gray-500">${s.time}</div>
+                    </td>
+                    <td class="p-4">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold ${
+                            s.status === 'Disetujui' ? 'bg-green-100 text-green-700' : 
+                            s.status === 'Ditolak' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'
+                        }">
+                            ${s.status}
+                        </span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <div class="flex justify-center gap-2">
+                            ${s.status === 'Menunggu' ? `
+                                <button onclick="updateStatus(${s.id}, 'Disetujui')" title="Setujui" class="p-2 bg-green-500 text-white rounded-lg hover:bg-green-600 shadow-sm transition-all active:scale-90">✓</button>
+                                <button onclick="updateStatus(${s.id}, 'Ditolak')" title="Tolak" class="p-2 bg-red-400 text-white rounded-lg hover:bg-red-500 shadow-sm transition-all active:scale-90">✕</button>
+                            ` : `
+                                <div class="flex flex-col">
+                                    <span class="text-[9px] text-gray-400 italic">Oleh:</span>
+                                    <span class="text-[10px] font-semibold text-pink-700">${s.approvedBy}</span>
+                                </div>
+                            `}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Export Simulator
+        function exportToCSV() {
+            if (submissions.length === 0) {
+                showToast("Tidak ada data untuk diekspor");
+                return;
+            }
+            let csvContent = "data:text/csv;charset=utf-8,Tanggal_Input,Tanggal_Dispensasi,Nama,NISN,Kelas,Guru_Penanggung_Jawab,Waktu,Alasan,Status,Oleh\n";
+            submissions.forEach(s => {
+                csvContent += `"${s.timestamp}","${s.date}","${s.name}","${s.nisn}","${s.class}","${s.supervisor}","${s.time}","${s.reason}","${s.status}","${s.approvedBy || '-'}"\n`;
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `riwayat_dispensasi_smasa_${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Data riwayat diunduh");
+        }
+
+        // UI Helpers
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            toast.style.bottom = '40px';
+            toast.classList.remove('pointer-events-none');
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.bottom = '10px';
+                toast.classList.add('pointer-events-none');
+            }, 3000);
+        }
+
+        // Init
+        window.onload = function() {
+            generateClassOptions();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dispenseDate').value = today;
+        };
+    </script>
+</body>
+</html>
